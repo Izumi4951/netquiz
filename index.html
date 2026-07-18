@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Responsive Quiz App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar" aria-label="Main Navigation">
+        <div class="nav-container">
+            <span class="logo">⚡ NetQuiz</span>
+            <div class="nav-controls">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.22" x2="5.64" y2="17.78"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+                <select id="lang-select" aria-label="Select Language">
+                    <option value="en">English</option>
+                    <option value="ru">Русский</option>
+                    <option value="uz">O'zbekcha</option>
+                </select>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-container">
+        
+        <section id="welcome-screen" class="card active-view fade-in">
+            <h1 id="welcome-title"></h1>
+            <p id="welcome-desc" class="muted-text"></p>
+            <div class="info-badge">
+                <span id="txt-total-qs"></span> <strong id="welcome-count">10</strong>
+            </div>
+            <button id="start-btn" class="btn btn-primary"></button>
+        </section>
+
+        <section id="quiz-screen" class="card hidden">
+            <header class="quiz-header">
+                <span id="question-counter" class="badge"></span>
+                <div class="live-score">
+                    <span id="txt-score-label"></span>
+                    <span id="score-counter" class="score-num">0/10</span>
+                </div>
+            </header>
+
+            <div class="progress-container">
+                <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+            </div>
+
+            <article class="question-container">
+                <h2 id="question-text"></h2>
+                <div id="answers-grid" class="answers-grid"></div>
+            </article>
+
+            <footer class="quiz-footer">
+                <button id="prev-btn" class="btn btn-secondary" disabled></button>
+                <button id="next-btn" class="btn btn-primary"></button>
+            </footer>
+        </section>
+
+        <section id="result-screen" class="card hidden">
+            <h1 id="result-title"></h1>
+            <p id="result-desc" class="muted-text"></p>
+            
+            <div class="score-circle-container">
+                <div id="final-score-circle" class="score-circle">
+                    <span id="final-score-text">0 / 10</span>
+                </div>
+            </div>
+
+            <div class="action-bar">
+                <button id="try-again-btn" class="btn btn-primary"></button>
+            </div>
+
+            <hr class="divider">
+
+            <section class="review-section">
+                <div id="review-list"></div>
+            </section>
+        </section>
+
+    </main>
+
+    <script src="questions.js"></script>
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
